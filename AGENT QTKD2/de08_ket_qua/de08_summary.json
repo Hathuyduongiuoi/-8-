@@ -1,0 +1,401 @@
+{
+  "exam": "DA301 — Đề 08: Galaxy Cinema (GLX-OPS-DA-08)",
+  "title": "Ghế trống không bán lại được: Lấp đầy suất chiếu, Xếp lịch, Bắp nước & Trải nghiệm khán giả",
+  "generated_at": "2026-12-14 15:59:29",
+  "elapsed_sec": 39.1,
+  "raw_counts": {
+    "cinemas": 9,
+    "screens": 46,
+    "movies": 237,
+    "showtimes": 219017,
+    "tickets": 3884198,
+    "concessions": 675756,
+    "members": 160000,
+    "online_reviews": 32617
+  },
+  "raw_total_rows": 4971880,
+  "cleaning_rules": [
+    {
+      "table": "showtimes.csv",
+      "issue": "seats_available <= 0",
+      "affected_rows": 472,
+      "action": "Khôi phục sức chứa chuẩn từ screens.csv (seats) thay vì loại bỏ suất chiếu."
+    },
+    {
+      "table": "tickets.csv",
+      "issue": "Trùng lặp ticket_id",
+      "affected_rows": 5000,
+      "action": "Giữ bản ghi đầu tiên theo ticket_id; loại bản ghi trùng để tránh nhân đôi doanh thu."
+    },
+    {
+      "table": "tickets.csv",
+      "issue": "Tên kênh bán không thống nhất chữ hoa/thường",
+      "affected_rows": 11746,
+      "action": "Chuẩn hóa về 4 kênh chuẩn: Quầy, Ứng dụng, Website, Ví điện tử đối tác."
+    },
+    {
+      "table": "tickets.csv",
+      "issue": "booking_ts lẫn định dạng DD/MM/YYYY và YYYY-MM-DD",
+      "affected_rows": 465471,
+      "action": "Chuẩn hóa định dạng thời gian sang ISO YYYY-MM-DD HH:MM."
+    },
+    {
+      "table": "tickets.csv",
+      "issue": "Vé có price_paid <= 0 (vé mời/lỗi giá)",
+      "affected_rows": 7856,
+      "action": "Gắn cờ is_zero_price; tính vào số ghế lấp đầy nhưng không làm méo giá vé bán trung bình (tách riêng khi tính ASP)."
+    },
+    {
+      "table": "concessions.csv",
+      "issue": "Lỗi đơn vị tiền tệ gấp 1.000 lần (amount > 2.000.000 VNĐ, max 438 triệu)",
+      "affected_rows": 1401,
+      "action": "Chia 1.000 về đúng đơn vị VNĐ (438.000.000 → 438.000 VNĐ)."
+    },
+    {
+      "table": "concessions.csv",
+      "issue": "booking_id bị trống (mua bắp nước tại quầy không quét vé)",
+      "affected_rows": 182492,
+      "action": "Giữ nguyên giao dịch; đối chiếu riêng phần nối trực tiếp (72,99%) và phân bổ phần không có booking_id theo tỷ trọng vé cùng rạp-ngày khi tính tổng doanh thu mỗi suất."
+    },
+    {
+      "table": "members.csv",
+      "issue": "Năm sinh vô lý (< 1920 hoặc > 2020)",
+      "affected_rows": 1545,
+      "action": "Chuyển thành NULL để tránh sai lệch phân tích nhóm tuổi; không xóa thành viên."
+    }
+  ],
+  "sqlite_crosscheck": [
+    {
+      "kpi": "Tổng suất chiếu (2024–2025)",
+      "python": 219017,
+      "sqlite": 219017,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Tổng vé bán ra (đã khử trùng)",
+      "python": 3879198,
+      "sqlite": 3879198,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Tổng doanh thu vé (VNĐ)",
+      "python": 319964185000.0,
+      "sqlite": 319964185000.0,
+      "diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Tổng doanh thu bắp nước (VNĐ)",
+      "python": 82366144000.0,
+      "sqlite": 82366144000.0,
+      "diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Tỷ lệ lấp đầy trung bình (%)",
+      "python": 13.0205,
+      "sqlite": 13.0205,
+      "diff": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "kpis": {
+    "total_shows": 219017,
+    "total_tickets_clean": 3879198,
+    "ticket_revenue_bil": 319.96,
+    "concession_revenue_bil": 82.37,
+    "total_revenue_bil": 402.33,
+    "avg_occupancy_pct": 13.02,
+    "sold_out_shows": 4497,
+    "sold_out_pct": 2.05,
+    "est_lost_tickets": 94379,
+    "est_lost_revenue_bil": 9.79,
+    "online_cc_per_ticket": 9042.0,
+    "counter_cc_per_ticket": 23189.0
+  },
+  "forecast_q4_2025": {
+    "train_shows": 191522,
+    "test_shows_q4_2025": 27495,
+    "baseline_mae_pct": 9.17,
+    "ridge_mae_pct": 7.68,
+    "hgb_mae_pct": 5.74,
+    "mae_improvement_vs_baseline_pct": 37.35,
+    "meets_15pct_threshold": true,
+    "week1_new_movies_mae_pct": 10.35,
+    "week1_baseline_mae_pct": 10.1,
+    "sold_out_mae_pct": 49.51,
+    "pilot_cinema": "Galaxy Tân Bình (C02) — Tuần 10–16/11/2025",
+    "pilot_swapped_shows": 197,
+    "pilot_uplift_pct": 99.18,
+    "pilot_uplift_mil": 101.22
+  },
+  "occ_by_cinema": [
+    {
+      "cinema_id": "C01",
+      "cinema_name": "Galaxy Trung Tâm",
+      "city": "TP.HCM",
+      "shows": 28536,
+      "tickets": 615350,
+      "avg_occ_pct": 19.55,
+      "sold_out_pct": 4.63,
+      "total_rev_bil": 61.68,
+      "rev_per_show": 2161351.0
+    },
+    {
+      "cinema_id": "C02",
+      "cinema_name": "Galaxy Tân Bình",
+      "city": "TP.HCM",
+      "shows": 23809,
+      "tickets": 462941,
+      "avg_occ_pct": 14.24,
+      "sold_out_pct": 2.43,
+      "total_rev_bil": 46.62,
+      "rev_per_show": 1958139.0
+    },
+    {
+      "cinema_id": "C05",
+      "cinema_name": "Galaxy Thủ Đức",
+      "city": "TP.HCM",
+      "shows": 28582,
+      "tickets": 495407,
+      "avg_occ_pct": 13.71,
+      "sold_out_pct": 2.12,
+      "total_rev_bil": 52.16,
+      "rev_per_show": 1824903.0
+    },
+    {
+      "cinema_id": "C09",
+      "cinema_name": "Galaxy Long Biên",
+      "city": "Hà Nội",
+      "shows": 23826,
+      "tickets": 419503,
+      "avg_occ_pct": 12.67,
+      "sold_out_pct": 1.86,
+      "total_rev_bil": 44.75,
+      "rev_per_show": 1878280.0
+    },
+    {
+      "cinema_id": "C03",
+      "cinema_name": "Galaxy Gò Vấp",
+      "city": "TP.HCM",
+      "shows": 23786,
+      "tickets": 418893,
+      "avg_occ_pct": 12.37,
+      "sold_out_pct": 1.74,
+      "total_rev_bil": 44.55,
+      "rev_per_show": 1872802.0
+    },
+    {
+      "cinema_id": "C07",
+      "cinema_name": "Galaxy Đà Nẵng",
+      "city": "Đà Nẵng",
+      "shows": 23849,
+      "tickets": 385620,
+      "avg_occ_pct": 12.12,
+      "sold_out_pct": 1.61,
+      "total_rev_bil": 38.84,
+      "rev_per_show": 1628563.0
+    },
+    {
+      "cinema_id": "C04",
+      "cinema_name": "Galaxy Bình Tân",
+      "city": "TP.HCM",
+      "shows": 23777,
+      "tickets": 410152,
+      "avg_occ_pct": 11.4,
+      "sold_out_pct": 1.39,
+      "total_rev_bil": 41.39,
+      "rev_per_show": 1740671.0
+    },
+    {
+      "cinema_id": "C06",
+      "cinema_name": "Galaxy Biên Hòa",
+      "city": "Đồng Nai",
+      "shows": 19050,
+      "tickets": 307748,
+      "avg_occ_pct": 9.88,
+      "sold_out_pct": 1.09,
+      "total_rev_bil": 33.53,
+      "rev_per_show": 1760120.0
+    },
+    {
+      "cinema_id": "C08",
+      "cinema_name": "Galaxy Cần Thơ",
+      "city": "Cần Thơ",
+      "shows": 23802,
+      "tickets": 363584,
+      "avg_occ_pct": 9.18,
+      "sold_out_pct": 0.9,
+      "total_rev_bil": 38.82,
+      "rev_per_show": 1630835.0
+    }
+  ],
+  "occ_by_screen": [
+    {
+      "screen_type": "2D",
+      "shows": 152362,
+      "avg_seats": 129.99730904031188,
+      "avg_occ_pct": 16.0,
+      "sold_out_pct": 2.77,
+      "rev_per_show": 1933712.0
+    },
+    {
+      "screen_type": "3D",
+      "shows": 23806,
+      "avg_seats": 167.99546332857264,
+      "avg_occ_pct": 10.05,
+      "sold_out_pct": 0.84,
+      "rev_per_show": 2136324.0
+    },
+    {
+      "screen_type": "Màn hình lớn",
+      "shows": 42849,
+      "avg_seats": 286.69093794487617,
+      "avg_occ_pct": 4.09,
+      "sold_out_pct": 0.16,
+      "rev_per_show": 1326723.0
+    }
+  ],
+  "occ_by_year": [
+    {
+      "year": 2024,
+      "shows": 109673,
+      "tickets": 2142428,
+      "avg_occ_pct": 14.36,
+      "total_rev_bil": 226.82
+    },
+    {
+      "year": 2025,
+      "shows": 109344,
+      "tickets": 1736770,
+      "avg_occ_pct": 11.67,
+      "total_rev_bil": 175.51
+    }
+  ],
+  "cc_by_channel": [
+    {
+      "booking_channel": "Quầy",
+      "bookings": 965011,
+      "tickets": 1771002,
+      "attach_rate_pct": 34.9,
+      "total_cc_rev": 41067960000.0,
+      "cc_per_ticket": 23189.0
+    },
+    {
+      "booking_channel": "Ví điện tử đối tác",
+      "bookings": 231198,
+      "tickets": 423687,
+      "attach_rate_pct": 13.62,
+      "total_cc_rev": 3833624000.0,
+      "cc_per_ticket": 9048.0
+    },
+    {
+      "booking_channel": "Website",
+      "bookings": 286850,
+      "tickets": 526857,
+      "attach_rate_pct": 13.67,
+      "total_cc_rev": 4770438000.0,
+      "cc_per_ticket": 9055.0
+    },
+    {
+      "booking_channel": "Ứng dụng",
+      "bookings": 630355,
+      "tickets": 1157652,
+      "attach_rate_pct": 13.61,
+      "total_cc_rev": 10457915000.0,
+      "cc_per_ticket": 9034.0
+    }
+  ],
+  "q6_tuesday": {
+    "tue_pre_tickets": 15.47,
+    "tue_post_tickets": 18.18,
+    "tue_pre_tk_rev": 1252376.0,
+    "tue_post_tk_rev": 941190.0,
+    "tue_pre_cc_rev": 380935.0,
+    "tue_post_cc_rev": 213048.0,
+    "tue_pre_total_rev": 1633311.0,
+    "tue_post_total_rev": 1154237.0,
+    "did_tickets_per_show": 9.68,
+    "did_ticket_rev_per_show": 290442.0,
+    "did_concession_rev_per_show": 20649.0,
+    "did_total_rev_per_show": 311092.0,
+    "p_value": 1.7469127864424768e-44
+  },
+  "q7_danang": {
+    "cinema_id": "C07",
+    "rating_2024": 3.05,
+    "rating_2025": 3.0,
+    "neg_pct_2025": 45.51,
+    "top_topic": "Âm thanh / Máy chiếu / Kỹ thuật",
+    "topic_counts": {
+      "Âm thanh / Máy chiếu / Kỹ thuật": 488,
+      "Vệ sinh / Ghế ngồi": 183,
+      "Bắp nước / Giá cả": 349,
+      "Nhân viên / Dịch vụ": 163,
+      "Ứng dụng / Đặt vé": 152
+    },
+    "spearman_neg_vs_occ": -0.095,
+    "p_value": 0.6595
+  },
+  "claims_verdicts": [
+    {
+      "id": "C1",
+      "speaker": "Trưởng nhóm Lập lịch",
+      "claim": "Phòng lớn phải ưu tiên phim đối tác; điều đó không ảnh hưởng doanh thu vì khách sẽ chọn suất khác.",
+      "verdict": "BỊ BÁC BỎ",
+      "evidence": "Phim đối tác chiếm 66.27% suất phòng lớn, lấp đầy TB 2.86% so với phim không đối tác 6.5% (Welch t=-35.49, p=4.22e-267); đồng thời có 4,497 suất bán hết vé làm mất ước tính ~94,379 vé (~9.79 tỷ VNĐ)."
+    },
+    {
+      "id": "C2",
+      "speaker": "Quản lý Galaxy Trung Tâm",
+      "claim": "Suất 22h trở đi ngày thường vẫn nên giữ vì là dấu hiệu rạp phục vụ cả ngày.",
+      "verdict": "BỊ BÁC BỎ (Hiệu suất thấp)",
+      "evidence": "Suất ≥22h ngày thường chỉ đạt lấp đầy TB 2.66% (so với 11.99% các khung giờ khác ngày thường); doanh thu/suất chỉ 352,973 VNĐ so với 1,552,175 VNĐ. Cần cắt chọn lọc các suất <15% lấp đầy."
+    },
+    {
+      "id": "C3",
+      "speaker": "Trưởng nhóm Marketing",
+      "claim": "Vé 45k thứ Ba là chương trình thành công nhất: số vé tăng, doanh thu tăng.",
+      "verdict": "ỦNG HỘ MỘT PHẦN (Vé tăng mạnh, cần kiểm soát tổng doanh thu/suất)",
+      "evidence": "DiD trước/sau 04/06/2024: số vé thứ Ba tăng +9.68 vé/suất (15.47 → 18.18), doanh thu bắp nước đổi +20,649 VNĐ/suất, tổng doanh thu/suất đổi +311,092 VNĐ/suất (p=1.75e-44)."
+    },
+    {
+      "id": "C4",
+      "speaker": "Trưởng nhóm Ứng dụng",
+      "claim": "Khách đặt vé online vẫn mua bắp nước như khách mua tại quầy.",
+      "verdict": "BỊ BÁC BỎ",
+      "evidence": "Khách đặt Online có tỷ lệ kèm bắp nước nối được là 13.63% (9,042 VNĐ/vé) so với khách tại Quầy 34.9% (23,189 VNĐ/vé). Lưu ý 27,0% giao dịch bắp nước không có booking_id (cần cải thiện quét mã)."
+    },
+    {
+      "id": "C5",
+      "speaker": "Quản lý Galaxy Đà Nẵng",
+      "claim": "Đánh giá xấu năm 2025 là do vài khách khó tính, không phản ánh chất lượng rạp.",
+      "verdict": "BỊ BÁC BỎ",
+      "evidence": "Galaxy Đà Nẵng giảm điểm TB từ 3.05 (2024) xuống 3.00 (2025), tỷ lệ đánh giá ≤2 sao tăng lên 45.5%, tập trung mạnh ở chủ đề 'Âm thanh / Máy chiếu / Kỹ thuật' (488 lượt). Tương quan tháng giữa % đánh giá xấu & lấp đầy: Spearman ρ = -0.095 (p=0.660)."
+    },
+    {
+      "id": "C6",
+      "speaker": "Trưởng nhóm Dữ liệu",
+      "claim": "Số vé bán ra là nhu cầu thật; dự báo chỉ cần dựa vào số vé các tuần trước.",
+      "verdict": "BỊ BÁC BỎ",
+      "evidence": "Có 4,497 suất bán hết vé (2.05%) bị cắt trần bởi sức chứa phòng (censored demand), làm mất ước tính 94,379 vé. Đồng thời mô hình ML HistGradientBoosting giảm MAE lấp đầy 37.4% so với mô hình tuần trước trên Q4/2025 (vượt ngưỡng ≥15%)."
+    },
+    {
+      "id": "C7",
+      "speaker": "Giám đốc Khối",
+      "claim": "Tôi chỉ muốn biết tuần sau nên xếp lịch thế nào để bán được nhiều hơn.",
+      "verdict": "ĐƯỢC ĐÁP ỨNG BẰNG MÔ HÌNH TỐI ƯU",
+      "evidence": "Mô phỏng đổi phòng theo dự báo 7 ngày tại rạp thí điểm Galaxy Tân Bình (10–16/11/2025) điều chỉnh 197 lượt suất, giúp tăng doanh thu dự kiến +99.18% (+101.22 triệu VNĐ/tuần/rạp)."
+    }
+  ],
+  "charts": [
+    "de08_chart1_occupancy_by_cinema.png",
+    "de08_chart2_heatmap_dow_hour.png",
+    "de08_chart3_forecast_mae_q4_2025.png",
+    "de08_chart4_concession_by_channel.png",
+    "de08_chart5_tuesday_promo_impact.png",
+    "de08_chart6_danang_reviews_vs_occ.png"
+  ]
+}

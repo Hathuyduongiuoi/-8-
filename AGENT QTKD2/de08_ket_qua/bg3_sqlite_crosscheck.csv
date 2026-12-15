@@ -1,0 +1,6 @@
+kpi,python,sqlite,diff,status
+Tổng suất chiếu (2024–2025),219017.0,219017.0,0.0,PASS
+Tổng vé bán ra (đã khử trùng),3879198.0,3879198.0,0.0,PASS
+Tổng doanh thu vé (VNĐ),319964185000.0,319964185000.0,0.0,PASS
+Tổng doanh thu bắp nước (VNĐ),82366144000.0,82366144000.0,0.0,PASS
+Tỷ lệ lấp đầy trung bình (%),13.0205,13.0205,0.0,PASS

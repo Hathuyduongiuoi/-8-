@@ -1,0 +1,20 @@
+========================================================================
+DA301 ĐỀ 09 — WEB AI AGENT NHÓM 7 (CÔNG TY THIẾT BỊ THÀNH CÔNG)
+Execution ID: de09_official_nhom7 | Mode: de09_full | Started: 2026-12-06 14:02:04 UTC
+Đề bài: De09_CongTy_ThanhCong.txt | No-Forecast Guardrail: True
+========================================================================
+[2026-12-06 14:02:05 UTC] [STAGE 1 / SCHEMA CHECK] Kiểm tra lược đồ 12 cột trên 2 tệp giao dịch...
+[2026-12-06 14:02:05 UTC] [STAGE 1 / SCHEMA CHECK] PASS: 'source_A.csv' khớp đủ 12/12 cột chuẩn.
+[2026-12-06 14:02:05 UTC] [STAGE 1 / SCHEMA CHECK] PASS: 'source_B.csv' khớp đủ 12/12 cột chuẩn.
+[2026-12-06 14:02:05 UTC] [STAGE 2 / SKILL 01 DATA PREP] Chuẩn hóa, kiểm tra 6 chiều chất lượng, tính Decimal ROUND_HALF_UP & chống Fan-out...
+[2026-12-06 14:02:05 UTC] [STAGE 2 / SKILL 01] Hoàn tất trong 0.698s | Raw=48,480 | Clean=45,120 (93.07%) | Quarantine=2,880 (5.94%) | Duplicates=480 (0.99%) | Delta=0 | Conflicts=0
+[2026-12-06 14:02:05 UTC] [ANTI-FAN-OUT] events.csv gom 72,076 -> 36,001 ID duy nhất; Clean bảo toàn 45,120 -> 45,120 dòng (0 nhân bản).
+[2026-12-06 14:02:05 UTC] [STAGE 3 / HITL GATE 2] CẢNH BÁO: Tỷ lệ cách ly 5.94% > ngưỡng 5.0%. Dừng luồng tự động chờ con người xem xét 6 nhóm lỗi và phê duyệt.
+[2026-12-06 14:02:06 UTC] [STAGE 3 / HITL GATE 2] ĐÃ PHÊ DUYỆT bởi 'Nhóm 7 — Lớp QTKD2' (đã rà soát 2,880 bản ghi cách ly, Execution ID: de09_official_nhom7). Tiếp tục Giai đoạn 4...
+[2026-12-06 14:02:06 UTC] [STAGE 4] Thực thi Skills EDA/Hypothesis, KPI Framework, SQLite3, Performance Monitoring, Diagnostics & Insights...
+[2026-12-06 14:02:07 UTC] [STAGE 4 / SQLITE CROSS-CHECK] 6/6 KPI khớp độc lập (PASS diff = 0).
+[2026-12-06 14:02:07 UTC] [STAGE 5] Tạo 07 biểu đồ học thuật 220 DPI và xuất Báo cáo chuẩn A4 (DOCX, PDF, PPTX, MD)...
+[2026-12-06 14:02:09 UTC] [STAGE 5] Đã xuất hoàn chỉnh DOCX A4, PDF A4, PPTX 14 trang, Markdown & 0 biểu đồ 220 DPI.
+[2026-12-06 14:02:09 UTC] [DONE] Phiên de09_official_nhom7 hoàn tất an toàn.
+[2026-12-06 14:02:10 UTC] [LIVE TEST T07] PASS — Lần 1: +1,000 mới / 50 trùng; Lần 2: +0 mới / 1,050 trùng; 2026-01 target = NA (không có chỉ tiêu 2026-01)
+[2026-12-06 14:02:10 UTC] [LIVE TEST T08] PASS — Bắt lỗi: MISSING_REQUIRED_COLUMNS trong 'broken_missing_unit_price.csv': thiếu ['unit_price']. Kích hoạt... | SHA-256 bảo toàn 100%

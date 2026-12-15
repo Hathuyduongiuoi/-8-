@@ -1,0 +1,10 @@
+cinema_id,cinema_name,city,shows,tickets,avg_occ_pct,sold_out_pct,total_rev_bil,rev_per_show
+C01,Galaxy Trung Tâm,TP.HCM,28536,615350,19.55,4.63,61.68,2161351.0
+C02,Galaxy Tân Bình,TP.HCM,23809,462941,14.24,2.43,46.62,1958139.0
+C05,Galaxy Thủ Đức,TP.HCM,28582,495407,13.71,2.12,52.16,1824903.0
+C09,Galaxy Long Biên,Hà Nội,23826,419503,12.67,1.86,44.75,1878280.0
+C03,Galaxy Gò Vấp,TP.HCM,23786,418893,12.37,1.74,44.55,1872802.0
+C07,Galaxy Đà Nẵng,Đà Nẵng,23849,385620,12.12,1.61,38.84,1628563.0
+C04,Galaxy Bình Tân,TP.HCM,23777,410152,11.4,1.39,41.39,1740671.0
+C06,Galaxy Biên Hòa,Đồng Nai,19050,307748,9.88,1.09,33.53,1760120.0
+C08,Galaxy Cần Thơ,Cần Thơ,23802,363584,9.18,0.9,38.82,1630835.0

@@ -1,0 +1,9 @@
+﻿test_id,description,input,expected,actual,status
+T01,Chuẩn hóa lược đồ 12 cột nguồn A/B,"2 tệp CSV (48,480 dòng)","Đọc sạch UTF-8 BOM, chuẩn 12 cột & ngày ISO","48,480 dòng chuẩn 12/12 cột",PASS
+T02,Tách bản ghi trùng lặp & kiểm tra xung đột,Trường record_id toàn cục,"Tách bản lặp vào duplicates.csv, 0 xung đột",480 lặp | 0 xung đột,PASS
+T03,"Cách ly lỗi, HITL Gate 5% & Đối soát Δ = 0",6 quy tắc chất lượng DA301,Δ = 0; tỷ lệ > 5% dừng duyệt HITL Gate 2,"2,880 lỗi (5.94%) | Δ = 0 | HITL: ĐÃ PHÊ DUYỆT (APPROVED)",PASS
+T04,Bảo toàn ngoại lai B2B hợp lệ,"Tập COMPLETED (n = 39,776)",Không mặc định xóa ngoại lai Tukey,"Giữ nguyên 1,329 đơn lớn (14.19% DT)",PASS
+T05,Chống nhân bản (Anti-Fan-out) nối events & targets,"events (72,076 dòng) & targets (360)",Số dòng clean trước = sau khi nối,"Clean 45,120 → 45,120 dòng (0 fan-out)",PASS
+T06,06 KPI Decimal ROUND_HALF_UP & Đối chiếu SQLite,clean.csv + targets.csv trong SQLite3 độc lập,6/6 KPI khớp tuyệt đối (diff = 0),6/6 KPI khớp (diff = 0),PASS
+T07,Kiểm thử nạp lại Replay Batch 2 lần (Chống nạp trùng & Idempotent),"replay_batch.csv (Đề 09) trên tập nền 45,120 bản ghi sạch",Lần 1 nạp mới bản ghi hợp lệ & bỏ trùng; Lần 2 nạp +0 mới (100% idempotent); tháng thiếu target = NA,"Lần 1: +1,000 mới / 50 trùng; Lần 2: +0 mới / 1,050 trùng; 2026-01 target = NA (không có chỉ tiêu 2026-01)",PASS
+T08,Kiểm thử thiếu cột bắt buộc (Schema Check + Circuit Breaker + Bảo toàn SHA-256),broken_missing_unit_price.csv (thiếu cột unit_price),"Bắt lỗi MISSING_REQUIRED_COLUMNS, ngắt mạch không ghi đè clean.csv, SHA-256 trước = sau",Bắt lỗi: MISSING_REQUIRED_COLUMNS trong 'broken_missing_unit_price.csv': thiếu ['unit_price']. Kích hoạt... | SHA-256 bảo toàn 100%,PASS

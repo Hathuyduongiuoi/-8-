@@ -1,0 +1,9 @@
+table,issue,affected_rows,action
+showtimes.csv,seats_available <= 0,472,Khôi phục sức chứa chuẩn từ screens.csv (seats) thay vì loại bỏ suất chiếu.
+tickets.csv,Trùng lặp ticket_id,5000,Giữ bản ghi đầu tiên theo ticket_id; loại bản ghi trùng để tránh nhân đôi doanh thu.
+tickets.csv,Tên kênh bán không thống nhất chữ hoa/thường,11746,"Chuẩn hóa về 4 kênh chuẩn: Quầy, Ứng dụng, Website, Ví điện tử đối tác."
+tickets.csv,booking_ts lẫn định dạng DD/MM/YYYY và YYYY-MM-DD,465471,Chuẩn hóa định dạng thời gian sang ISO YYYY-MM-DD HH:MM.
+tickets.csv,Vé có price_paid <= 0 (vé mời/lỗi giá),7856,Gắn cờ is_zero_price; tính vào số ghế lấp đầy nhưng không làm méo giá vé bán trung bình (tách riêng khi tính ASP).
+concessions.csv,"Lỗi đơn vị tiền tệ gấp 1.000 lần (amount > 2.000.000 VNĐ, max 438 triệu)",1401,Chia 1.000 về đúng đơn vị VNĐ (438.000.000 → 438.000 VNĐ).
+concessions.csv,booking_id bị trống (mua bắp nước tại quầy không quét vé),182492,"Giữ nguyên giao dịch; đối chiếu riêng phần nối trực tiếp (72,99%) và phân bổ phần không có booking_id theo tỷ trọng vé cùng rạp-ngày khi tính tổng doanh thu mỗi suất."
+members.csv,Năm sinh vô lý (< 1920 hoặc > 2020),1545,Chuyển thành NULL để tránh sai lệch phân tích nhóm tuổi; không xóa thành viên.
